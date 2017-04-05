@@ -89,9 +89,9 @@ UDP 프로토콜은 주로 실시간으로 응답을 받아야하거나, 원격 
 ```
 * 프로토콜 값 설명
   1. **type** : flow type입니다. 
-    * 00 : No-Reply Request
-    * 01 : Request
-    * 10 : Reply
+      * 00 : No-Reply Request
+      * 01 : Request
+      * 10 : Reply
   1. **Command** : 원하는 명령의 코드 입니다.
 
 ## TCP (port : 15961)
