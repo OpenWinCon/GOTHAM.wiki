@@ -1,8 +1,7 @@
-# GOTHAM Packet Format
 
 GOTHAM은 mac protocol부터 udp, http등 다양한 프로토콜로 구성 됩니다.
 
-## Layer 2 (L2 EtherType : 0xFF01)
+# Layer 2 (L2 EtherType : 0xFF01)
 
 gotham에서 사용할 표준 MAC Protocol 입니다.
 L2 프로토콜은 주로 인접 노드 사이의 간단한 정보를 교환하기 위하여 사용됩니다. 
@@ -32,7 +31,7 @@ L2 프로토콜은 주로 인접 노드 사이의 간단한 정보를 교환하�
 
 ***
 
-### AlivePing (MessageType: 0x01)
+## AlivePing (MessageType: 0x01)
 
 AlivePing은 MAC Protocol을 기반으로 주기적으로 broadcast 되어 집니다.
 1hop 이내에 있는 인접노드들은 alive ping을 이용하여 해당 노드가 살아있는지, 사라졌는지를 판단하며 또한 자기 자신 주변에는 어떠한 노드들이 있는지를 파악할 수 있습니다.
@@ -72,7 +71,7 @@ AlivePing은 MAC Protocol을 기반으로 주기적으로 broadcast 되어 집�
   1. **NodeInfo Hash** : 노드가 가지고 있는 local정보의 MD5해쉬 값입니다. 이 정보를 바탕으로 해당 노드의 정보를 업데이트 할지 결정합니다.
   1. **NodeName** : 노드의 hostname 입니다. (마지막 문자는 항상 0x00으로 끝납니다.)
 
-## UDP (port: 15961)
+# UDP (port: 15961)
 
 GOTHAM에서는 서로 멀리 떨어져 있는 노드와 IP기반의 통신을 하기 위해서 UDP Protocol을 사용합니다.
 UDP 프로토콜은 주로 실시간으로 응답을 받아야하거나, 원격 노드의 제어를 위한 패킷에서 사용됩니다.
@@ -94,11 +93,11 @@ UDP 프로토콜은 주로 실시간으로 응답을 받아야하거나, 원격 
       * 11 : Reply
   1. **Command** : 원하는 명령의 코드 입니다.
 
-### netScan (cmd : 0x0001)
+## netScan (cmd : 0x0001)
 
 netScan은 GOTHAM에서 인접노드를 넘어 네트워크전체에 있는 노드들을 탐색할때 쓰이는 고유 패킷입니다.
 
-#### netScan Request (type: 10)
+### netScan Request (type: 10)
 
 netScan Request 패킷은 특정 노드의 주변 노드들을 알고 싶을때 사용하는 것으로
 주로 broadcast로 전송됩니다.
@@ -120,7 +119,7 @@ netScan Request 패킷은 특정 노드의 주변 노드들을 알고 싶을때 
    1. **Request Level** : 응답시 수집할 정보의 레벨을 뜻함
    1. **timestamp** : 현재 노드의 시간 (expire 여부를 결정하기 위함)
 
-#### netScan Result (type: 11)
+### netScan Result (type: 11)
 
 요청받은 netScan Request에 대응하는 응답입니다. 
 ```
@@ -146,7 +145,7 @@ netScan Request 패킷은 특정 노드의 주변 노드들을 알고 싶을때 
    1. **Node Count** : 반환할 노드의 크기 (1보다 항상 큼)
    1. **Node Info** : NodeInfo 구조체들의 집합. *(가장 첫번째 아이템은 항상 자기 자신임)*
 
-## TCP (port : 15961)
+# TCP (port : 15961)
 
 UDP와 마찬가지 이지만 보다 안전하게 전송되어야할 필요가 있는 packet에서 사용됩니다.
 주로 노드와 노드간의 정보교환 (특히 확장 프로그램에서 RPC)등에 이용됩니다.
