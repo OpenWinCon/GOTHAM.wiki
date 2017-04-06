@@ -1,2 +1,2 @@
-> *GOTHAM project is maintained by [Mobile Convergence Lab](http://mobilelab.khu.ac.kr). @ [KyungHee University](http://khu.ac.kr), South Korea*<br/>
-> If you have any interest in this project, just let us now *(Contact)[mailto:betas@khu.ac.kr]*
+*GOTHAM project is maintained by [Mobile Convergence Lab](http://mobilelab.khu.ac.kr). @ [KyungHee University](http://khu.ac.kr), South Korea*<br/>
+If you have any interest in this project, just let us now *(Contact)[mailto:betas@khu.ac.kr]*
