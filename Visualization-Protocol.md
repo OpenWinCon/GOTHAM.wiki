@@ -30,7 +30,7 @@ netScan은 UDP Protocol위에서 동작하며, 주로 broadcast를 사용합니�
 netScan Request의 수신자는 UDP unicast로 다시 응답을 보내게 됩니다.
 응답은 자기 자신의 정보와 함께 현재 파악한 노드들의 정보를 보내게 됩니다.
 
-자세한 패킷은 [link](https://github.com/OpenWinCon/GOTHAM/wiki/GOTHAM-Packet-Format#netscan-request-type-11) 참조
+자세한 패킷은 [link](https://github.com/OpenWinCon/GOTHAM/wiki/GOTHAM-Packet-Format#netscan-result-type-11) 참조
 
 ## algorithm
 
