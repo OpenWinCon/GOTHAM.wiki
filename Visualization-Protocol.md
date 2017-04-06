@@ -17,16 +17,20 @@ netScan은 UDP Protocol위에서 동작하며, 주로 broadcast를 사용합니�
 
 해당 정보는 MAC주소를 기반으로 DB에 저장되며, 추후에 이를 이용하여 네트워크 정보를 전달합니다.
 
-## Protocol
+## protocol
 
 ### 1. netScan Request
 
 요청자는 네트워크 전체 대역에 UDP broadcast를 날리게 됩니다.
 
+자세한 패킷은 [link]() 참조
+
 ### 2. netScan Response
 
 netScan Request의 수신자는 UDP unicast로 다시 응답을 보내게 됩니다.
 응답은 자기 자신의 정보와 함께 현재 파악한 노드들의 정보를 보내게 됩니다.
+
+자세한 패킷은 [link]() 참조
 
 ## algorithm
 
